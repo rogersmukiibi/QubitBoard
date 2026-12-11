@@ -18,11 +18,32 @@ behave differently is marked **(breaking)**.
 ### Added
 
 - **Dark mode.** A "Theme" button above the circuit cycles Auto, Light and Dark. Auto, the default, follows the
-  system's `prefers-color-scheme` and switches with it; the choice is remembered in the browser. Dark covers the
-  circuit canvas, the toolbox, tooltips, the menu, the export and gate dialogs, and the code panel with its syntax
-  colors. The canvas colors now come from light and dark palettes in `src/Palette.ts`, read through the `Config` color
-  getters; the light palette keeps Quirk's colors, so light mode looks as before, apart from the "resize" label on a
-  highlighted resize tab, which is black instead of `#222`.
+  system's `prefers-color-scheme` and switches with it; the choice is remembered in the browser. Dark mode works as in
+  [Quirk-E](https://quirk-e.dev): the circuit and toolbox backgrounds turn grey (`#6d6d6d` and `#5D5B5B`) and the
+  buttons dark, while gates, wires, displays, dialogs and the code panel keep their usual colors. The canvas colors
+  come from light and dark palettes in `src/Palette.ts`, read through the `Config` color getters; the light palette
+  keeps Quirk's colors, so light mode looks as before, apart from the "resize" label on a highlighted resize tab, which
+  is black instead of `#222`.
+
+- **Slicer gate**, from [Quirk-E](https://quirk-e.dev): a dashed barrier, in the Scalar group next to the spacer, for
+  dividing a circuit into steps. It has no effect, can be resized to cover 1 to 16 wires, and is saved in circuit links
+  as `Slicer1` to `Slicer16`.
+- **12 more example circuits** in the menu, from Quirk-E's circuit gallery: Schrödinger's cat on 6 qubits, EPR pairs,
+  the Toffoli gate and its decomposition, the QFT on 2, 3 and 4 qubits, quantum state right and left shifts, and
+  optimized state shifts on 5 and 6 qubits. The menu lists its 22 examples in two columns.
+- **The code panel reads OpenQASM 2 and 3 as other tools write it,** so a circuit from Qiskit, Cirq, PennyLane, pytket
+  and other tools can be pasted in after exporting it as QASM. Newly understood:
+  - the `U`, `u`, `u2`, `u3`, `cu` and `cu3` gates, `gphase`, the `pow(k) @` modifier, and every gate of
+    `stdgates.inc` and Qiskit's `qelib1.inc`;
+  - gate definitions, shown as a custom gate named after the gate, or as the standard gate it is when the program
+    defines one (Qiskit defines `sxdg`, `ccz`, `cs`, `mcx`, ...);
+  - classical code, run while reading: variables and constants, `for` and `while` loops, `if`/`else`, `switch`,
+    subroutines, `let`, register slices and physical qubits like `$0`;
+  - conditions on measurement results, which become classical controls on the measured qubits;
+  - `reset` on qubits that haven't been used yet. Pragmas, annotations, timing and calibrations are ignored.
+
+  The reader was tested on output from Qiskit 2.6.1, Cirq 1.7.0, PennyLane 0.45.1 and pytket 2.18.5: each circuit ends
+  in the same state, up to global phase, as it does in the tool that wrote it.
 
 - **Gate reference** in the documentation: every gate in the toolbox, with a section per toolbox group, showing each
   gate's picture, name, id, sizes and effect. A unit test fails when the page and the toolbox in
@@ -39,6 +60,10 @@ behave differently is marked **(breaking)**.
   and gates are dragged as short a way as before. The
   red hints on a new circuit follow the gates they point at, and fade out once the toolbox is scrolled. The
   **Custom Gates** group only appears once the circuit has a custom gate. Circuit links and gate ids are unchanged.
+- **Pasted OpenQASM is packed into columns,** like other circuit drawers do, instead of one column per line. Code
+  QubitBoard wrote itself still keeps one line per column, so running it unedited doesn't move gates.
+- Pasted OpenQASM that QubitBoard would show with a disabled gate, such as a Hadamard on a measured qubit, is reported
+  as an error.
 - **Circuits are simulated with WebGL2** when the browser has it, and with WebGL1 otherwise. The shaders are
   unchanged, and the simulation was as fast with either version in the performance tests. The unit tests run under
   both versions.
@@ -60,6 +85,12 @@ behave differently is marked **(breaking)**.
   - "Principle" is now "principal" in the tooltips of the root gates, such as √X and Z^¼.
   - The phase gradient tooltips say "proportional to its value", Postselect On writes ON and OFF in capitals like the
     other gates, and Postselect Y-Off says "discards/retries".
+
+### Removed
+
+- **The Cirq code panel language.** It could only read a flat list of Cirq operations, without loops or functions. To
+  bring in Cirq code, export it with `cirq.qasm(circuit)` and paste the QASM. **OpenQASM 3 is now the default**
+  language; a browser that had chosen Cirq switches to it.
 
 ## 2.5.0 (2026-10-12)
 
