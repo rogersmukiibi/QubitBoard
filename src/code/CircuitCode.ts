@@ -552,7 +552,6 @@ function splitTopLevel(text: string, separator: string): string[] {
 export {
     CircuitModel,
     CircuitJsonBuilder,
-    INIT_STATES,
     canonicalCircuitJsonText,
     evalConstantFormula,
     findGateByName,

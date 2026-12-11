@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import {Cirq} from "./languages/Cirq.js"
 import {OpenQasm3} from "./languages/OpenQasm3.js"
 import {QubitBoardDsl} from "./languages/QubitBoardDsl.js"
 
@@ -37,7 +36,6 @@ interface CodeLanguage {
  * The languages offered by the code panel, default first. To add a language, implement CodeLanguage and list it here.
  */
 const CODE_LANGUAGES: CodeLanguage[] = [
-    Cirq,
     OpenQasm3,
     QubitBoardDsl
 ];

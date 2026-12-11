@@ -23,7 +23,7 @@ When you open QubitBoard with an empty circuit, the following overlay is shown:
 
 This is QubitBoard's main menu.
 It provides links to a [tutorial video](https://youtu.be/hiMqqOVrBg0), the source code, and this guide.
-It also includes several example circuits that demonstrate common quantum algorithms, experiments, and circuits.
+It also includes 22 example circuits that demonstrate common quantum algorithms, experiments, and circuits, from Grover search and Shor period finding to the QFT on a few qubits and the Toffoli gate built from smaller gates.
 
 You can dismiss this overlay by clicking "Edit Circuit", pressing the Escape key, or clicking anywhere outside of the overlay.
 
@@ -44,5 +44,5 @@ Docked at the bottom of the window is the [code panel](../code/index.md), which 
 - [Editing circuits](editing-circuits.md) covers every way to add, move, copy and remove gates.
 - [Displays](displays.md) explains the state displays and how to condition them on other qubits.
 - [Gates](../gates/index.md) describes every gate in the toolbox, group by group.
-- [The code panel](../code/index.md) shows how to read and write a circuit as Cirq, OpenQASM 3 or QubitBoard's own language.
+- [The code panel](../code/index.md) shows how to read and write a circuit as OpenQASM 3 or QubitBoard's own language, and how to bring in circuits from Qiskit, Cirq and other tools.
 - [Controls](../reference/controls.md) is a one-page summary of the mouse and keyboard actions.

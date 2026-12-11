@@ -9,7 +9,7 @@ The sections of this page are now separate pages there:
 | The Main Menu, The Circuit Editing Area | [Getting started](https://rogersmukiibi.com/QubitBoard/docs/guide/getting-started) |
 | Basic Circuit Editing | [Editing circuits](https://rogersmukiibi.com/QubitBoard/docs/guide/editing-circuits) |
 | The Code Panel | [The code panel](https://rogersmukiibi.com/QubitBoard/docs/code/) |
-| Cirq | [Cirq](https://rogersmukiibi.com/QubitBoard/docs/code/cirq) |
+| Cirq | [OpenQASM 3](https://rogersmukiibi.com/QubitBoard/docs/code/openqasm), which explains how to bring in Cirq code |
 | The QubitBoard language | [The QubitBoard language](https://rogersmukiibi.com/QubitBoard/docs/code/qubitboard-language) |
 | OpenQASM 3 | [OpenQASM 3](https://rogersmukiibi.com/QubitBoard/docs/code/openqasm) |
 | Conventions | [Conventions](https://rogersmukiibi.com/QubitBoard/docs/reference/conventions) |

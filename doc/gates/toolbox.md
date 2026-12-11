@@ -303,7 +303,7 @@ These gates only affect values less than R; larger values are left as they are, 
 
 ## Scalar
 
-Gates that multiply the whole state by a number, plus the spacer.
+Gates that multiply the whole state by a number, plus the spacer and the slicer.
 A global phase has no visible effect on its own, but it becomes a relative phase once the gate is controlled.
 
 | Gate | Name | Id | What it does |
@@ -311,6 +311,7 @@ A global phase has no visible effect on its own, but it becomes a relative phase
 | ![Spacer](../images/gates/spacer.png) | Spacer | `…` or `spacer` | A gate with no effect. |
 | ![Nothing Gate](../images/gates/0.png) | Nothing Gate | `0` | Destroys the universe. |
 | ![Ne-Gate](../images/gates/negate.png) | Ne-Gate | `NeGate` | Negates all amplitudes. |
+| ![Slicer](../images/gates/slicer2.png) | Slicer | `Slicer2` | Slices the circuit into parts. Has no effect on the outcome. |
 | ![Imaginary Gate](../images/gates/i.png) | Imaginary Gate | `i` | Phases everything by i. |
 | ![Anti-Imaginary Gate](../images/gates/minus-i.png) | Anti-Imaginary Gate | `-i` | Phases everything by -i. |
 | ![Half Imaginary Gate](../images/gates/sqrti.png) | Half Imaginary Gate | `√i` or `sqrti` | Phases everything by √i. |
@@ -319,3 +320,5 @@ A global phase has no visible effect on its own, but it becomes a relative phase
 - **Spacer.** Use it to hold a position in a column without doing anything there.
 - **Nothing Gate.** A joke gate. Its matrix is all zeros, so every amplitude becomes 0.
 - **Ne-Gate.** Multiplies the state by -1.
+- **Slicer.** A dashed barrier, as in [Quirk-E](https://quirk-e.dev), for dividing a circuit into steps. Resize it to
+  cover the wires you want. Its ids run from `Slicer1` to `Slicer16`, one per height.

@@ -54,6 +54,7 @@ import {QuarterTurnGates} from "./QuarterTurnGates.js"
 import {ReverseBitsGateFamily} from "./ReverseBitsGate.js"
 import {SampleDisplayFamily} from "./SampleDisplay.js"
 import {Detectors} from "./Detector.js"
+import {SlicerGate} from "./SlicerGate.js"
 import {SpacerGate} from "./SpacerGate.js"
 import {SwapGateHalf} from "./SwapGateHalf.js"
 import {UniversalNotGate} from "./Impossible_UniversalNotGate.js"
@@ -120,6 +121,7 @@ Gates.Powering = PoweringGates;
 Gates.QuarterTurns = QuarterTurnGates;
 Gates.ReverseBitsGateFamily = ReverseBitsGateFamily;
 Gates.Detectors = Detectors;
+Gates.SlicerGate = SlicerGate;
 Gates.SpacerGate = SpacerGate;
 Gates.UniversalNot = UniversalNotGate;
 Gates.XorGates = XorGates;
@@ -132,6 +134,7 @@ Gates.KnownToSerializer = [
     MeasurementGate,
     SwapGateHalf,
     SpacerGate,
+    ...SlicerGate.all,
     UniversalNotGate,
     ErrorInjectionGate,
     ZeroGate,
@@ -342,7 +345,7 @@ Gates.ToolboxGroups = [
         hint: 'Scalar',
         gates: [
             SpacerGate, ZeroGate,
-            NeGate, undefined,
+            NeGate, SlicerGate.ofSize(2),
             ImaginaryGate, AntiImaginaryGate,
             SqrtImaginaryGate, AntiSqrtImaginaryGate,
         ]

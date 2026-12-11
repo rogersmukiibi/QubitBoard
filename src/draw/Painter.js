@@ -133,6 +133,22 @@ class Painter {
     }
 
     /**
+     * Draws a dashed line segment between two points.
+     *
+     * @param {!Point} p1
+     * @param {!Point} p2
+     * @param {=string} color The color of the drawn line.
+     * @param {=number} thickness The thickness of the drawn line.
+     * @param {=Array.<!number>} dashes Alternating lengths of dashes and gaps.
+     */
+    strokeDashedLine(p1, p2, color = Config.DEFAULT_STROKE_COLOR, thickness = 1, dashes = [4, 4]) {
+        this.ctx.save();
+        this.ctx.setLineDash(dashes);
+        this.strokeLine(p1, p2, color, thickness);
+        this.ctx.restore();
+    }
+
+    /**
      * Draws the outside of a rectangle.
      * @param {!Rect} rect The rectangular perimeter to stroke.
      * @param {!string=} color The stroke color.

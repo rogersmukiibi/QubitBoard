@@ -19,14 +19,15 @@ import {CODE_LANGUAGES, findCodeLanguage} from "../../src/code/Languages.js"
 
 let suite = new Suite("Languages");
 
-suite.test("cirqIsTheDefault", () => {
-    assertThat(CODE_LANGUAGES[0].id).isEqualTo('cirq');
-    assertThat(findCodeLanguage('').id).isEqualTo('cirq');
-    assertThat(findCodeLanguage('no-such-language').id).isEqualTo('cirq');
+suite.test("openQasmIsTheDefault", () => {
+    assertThat(CODE_LANGUAGES[0].id).isEqualTo('openqasm3');
+    assertThat(findCodeLanguage('').id).isEqualTo('openqasm3');
+    assertThat(findCodeLanguage('cirq').id).isEqualTo('openqasm3');
+    assertThat(findCodeLanguage('no-such-language').id).isEqualTo('openqasm3');
 });
 
 suite.test("everyLanguageCanBeFoundById", () => {
-    assertThat(CODE_LANGUAGES.map(e => e.id)).isEqualTo(['cirq', 'openqasm3', 'qubitboard']);
+    assertThat(CODE_LANGUAGES.map(e => e.id)).isEqualTo(['openqasm3', 'qubitboard']);
     for (let language of CODE_LANGUAGES) {
         assertThat(findCodeLanguage(language.id)).isEqualTo(language);
     }

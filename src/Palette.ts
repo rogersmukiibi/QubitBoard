@@ -108,47 +108,13 @@ const LIGHT_PALETTE: Palette = Object.freeze({
     dragHighlight: 'rgba(255, 196, 112, 0.7)',
 });
 
+/**
+ * Dark mode as Quirk-E does it: gates, wires and text keep their light colors, on grey backgrounds.
+ */
 const DARK_PALETTE: Palette = Object.freeze({
-    background: '#1b1b1d',
-    toolboxBackground: '#2e2e32',
-    gateFill: '#26262a',
-    gateHighlightFill: '#7a4f1d',
-    timeDependentFill: '#3b3820',
-    permutationFill: '#303035',
-    inputGateFill: '#3a3a40',
-    inputGateStroke: '#77777f',
-    setDefaultFill: '#34343a',
-
-    displayToolboxFill: '#2e6b30',
-    displayBack: '#17291a',
-    displayFore: '#26732f',
-    operationBack: '#29281a',
-    operationFore: '#6b6614',
-    superpositionBack: '#132a2c',
-    superpositionMid: '#1f6466',
-    superpositionFore: '#21a3a6',
-
-    stroke: '#d0d0d4',
-    text: '#e6e6e9',
-    subtleText: '#a0a0a8',
-    mutedText: '#9a9aa2',
-    alert: '#ff6b6b',
-
-    grid: '#4a4a52',
-    faintStroke: '#55555c',
-    logCircle: '#6a6a72',
-    logHint: '#5a5a62',
-    blochGuide: '#9a9aa2',
-    blochArrow: '#c0c0c6',
-    densityStroke: '#8fd18f',
-
-    tooltipBack: '#1c261d',
-    gateTitle: '#7ab8ff',
-    labelBack: '#3a3a40',
-    scrollButtonFill: 'rgba(46, 46, 50, 0.85)',
-    scrollButtonHoverFill: 'rgba(70, 70, 76, 0.95)',
-    scrollButtonEdge: '#6a6a72',
-    dragHighlight: 'rgba(190, 120, 40, 0.55)',
+    ...LIGHT_PALETTE,
+    background: '#6d6d6d',
+    toolboxBackground: '#5D5B5B',
 });
 
 let _activeTheme: ThemeName = 'light';

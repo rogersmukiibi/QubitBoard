@@ -85,7 +85,6 @@ export default defineConfig({
                 text: 'Code panel',
                 items: [
                     {text: 'Overview', link: '/code/'},
-                    {text: 'Cirq', link: '/code/cirq'},
                     {text: 'OpenQASM 3', link: '/code/openqasm'},
                     {text: 'QubitBoard language', link: '/code/qubitboard-language'}
                 ]

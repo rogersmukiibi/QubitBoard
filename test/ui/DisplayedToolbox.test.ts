@@ -217,33 +217,25 @@ suite.test("hintsFadeOutAsTheToolboxScrollsAway", () => {
     assertThat(inspector.withToolboxScrolledBy(200)._hintVisibility()).isEqualTo(0);
 });
 
-const nearWhitePixelCount = (canvas: HTMLCanvasElement): number => {
-    let data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
-    let count = 0;
-    for (let i = 0; i < data.length; i += 4) {
-        if (data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235 && data[i + 3] > 200) {
-            count++;
-        }
-    }
-    return count;
-};
-
-suite.test("darkToolboxPaintsNoWhite", () => {
+suite.test("darkToolboxKeepsGateColors", () => {
     let box = toolbox();
     let rect = box.gateDrawRect(0, 0);
-    let hand = Hand.EMPTY.withPos(rect.center());
-    let paintedNearWhitePixels = () => {
+    let paintedPixels = () => {
         let canvas = document.createElement('canvas');
         canvas.width = box.desiredWidth();
         canvas.height = 600;
-        box.paint(new Painter(canvas), CircuitStats.EMPTY, hand);
-        return nearWhitePixelCount(canvas);
+        box.paint(new Painter(canvas), CircuitStats.EMPTY, Hand.EMPTY);
+        let ctx = canvas.getContext('2d')!;
+        let pixel = (x: number, y: number) => Array.from(ctx.getImageData(x, y, 1, 1).data);
+        return {gate: pixel(rect.x + 3, rect.y + 3), background: pixel(rect.x - 2, rect.y + 3)};
     };
 
-    assertTrue(paintedNearWhitePixels() > 0);
+    let light = paintedPixels();
     setActiveTheme('dark');
     try {
-        assertThat(paintedNearWhitePixels()).isEqualTo(0);
+        let dark = paintedPixels();
+        assertThat(dark.gate).isEqualTo(light.gate);
+        assertThat(dark.background).isEqualTo([0x5D, 0x5B, 0x5B, 255]);
     } finally {
         setActiveTheme('light');
     }

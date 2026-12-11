@@ -105,8 +105,8 @@ suite.test("parse_qasm3", () => {
         'p(pi/2) q[0];',
         'c[1] = measure q[1];'
     ].join('\n'))).isEqualTo(
-        '{"cols":[["H","H","H"],["•","•","X"],["◦","Z^-½"],[1,1,{"id":"Rxft","arg":"pi/4"}],' +
-        '[{"id":"Z^ft","arg":"(pi/2)/pi"}],[1,"Measure"]]}');
+        '{"cols":[["H","H","H"],["•","•","X"],["◦","Z^-½"],' +
+        '[{"id":"Z^ft","arg":"(pi/2)/pi"},"Measure",{"id":"Rxft","arg":"pi/4"}]]}');
 });
 
 suite.test("parse_qasm2", () => {
@@ -136,18 +136,19 @@ suite.test("parse_registers", () => {
 
 suite.test("parse_errors", () => {
     assertThat(parseError("qubit[2] q;\nh q[0]")).isEqualTo("Line 2: Missing ';' after 'h q[0]'.");
-    assertThat(parseError("u3(1,2,3) q[0];")).isEqualTo("Line 1: 'u3' isn't supported by QubitBoard.");
-    assertThat(parseError("reset q[0];")).isEqualTo("Line 1: 'reset' isn't supported by QubitBoard.");
+    assertThat(parseError("h q[0];\nreset q[0];")).isEqualTo(
+        "Line 2: QubitBoard can't reset q[0] after it has been used: it can't reuse qubits.");
     assertThat(parseError("qubit[2] q;\n\nh q[5];")).isEqualTo("Line 3: q[5] is out of range: 'q' has 2 qubits.");
     assertThat(parseError("cx q[0], q[0];")).isEqualTo("Line 1: q[0] is used more than once in 'cx'.");
     assertThat(parseError("cx q[0];")).isEqualTo("Line 1: 'cx' needs 2 qubit(s) but got 1.");
-    assertThat(parseError("rx(foo) q[0];")).isEqualTo("Line 1: Can't evaluate the angle 'foo'.");
+    assertThat(parseError("rx(foo) q[0];")).isEqualTo("Line 1: Unknown name 'foo'.");
     assertThat(parseError("h(1) q[0];")).isEqualTo("Line 1: 'h' takes no angles but got 1.");
     assertThat(parseError("foo q[0];")).isEqualTo("Line 1: Unknown gate 'foo'.");
     assertThat(parseError("qubit[2] q;\nh r[0];")).isEqualTo(
         "Line 2: Unknown qubit register 'r'. Declare it with 'qubit[n] r;'.");
-    assertThat(parseError("cx q, q[1];")).isEqualTo(
-        "Line 1: Whole-register operands only work for single-qubit gates without controls.");
+    // Broadcasting the 16-qubit 'q' over cx pairs q[1] with itself.
+    assertThat(parseError("cx q, q[1];")).isEqualTo("Line 1: q[1] is used more than once in 'cx'.");
     assertThat(parseError("h q[0];\n// @qb Foo q[1]")).isEqualTo("Line 2: Unknown gate 'Foo'.");
-    assertThat(parseError("pow(2) @ x q[0];")).isEqualTo("Line 1: The 'pow' modifier isn't supported by QubitBoard.");
+    assertThat(parseError("pow(0.5) @ swap q[0], q[1];")).isEqualTo(
+        "Line 1: QubitBoard can't raise 'swap' to the power 0.5: only single-qubit gates have fractional powers.");
 });
