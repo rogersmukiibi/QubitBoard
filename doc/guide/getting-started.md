@@ -44,5 +44,5 @@ Docked at the bottom of the window is the [code panel](../code/index.md), which 
 - [Editing circuits](editing-circuits.md) covers every way to add, move, copy and remove gates.
 - [Displays](displays.md) explains the state displays and how to condition them on other qubits.
 - [Gates](../gates/index.md) describes every gate in the toolbox, group by group.
-- [The code panel](../code/index.md) shows how to read and write a circuit as Cirq, OpenQASM 3 or QubitBoard's own language.
+- [The code panel](../code/index.md) shows how to read and write a circuit as OpenQASM 3 or QubitBoard's own language, and how to bring in circuits from Qiskit, Cirq and other tools.
 - [Controls](../reference/controls.md) is a one-page summary of the mouse and keyboard actions.

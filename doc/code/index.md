@@ -19,7 +19,7 @@ The panel and the circuit stay in sync in both directions, but in different ways
 
 ## Using the panel
 
-- Choose the language from the drop-down next to the **Code** button: **Cirq** (the default), **OpenQASM 3** or **QubitBoard**. The code is rewritten in the new language right away.
+- Choose the language from the drop-down next to the **Code** button: **OpenQASM 3** (the default) or **QubitBoard**. The code is rewritten in the new language right away.
 - While you're typing in the panel, Ctrl+Z and Ctrl+Y undo and redo your typing, not the circuit.
 - **Copy** copies the code. **▾ Code** minimises the panel to a thin bar, and **▸ Code** brings it back. QubitBoard
   remembers whether the panel was minimised. Drag the panel's top edge to resize it.
@@ -29,9 +29,8 @@ The panel and the circuit stay in sync in both directions, but in different ways
 
 | Language | What it is |
 |----------|------------|
-| [Cirq](cirq.md) | Google's Python library for quantum circuits, and the default. The code runs as it is in Python. |
-| [OpenQASM 3](openqasm.md) | The standard text format for quantum circuits, used by Qiskit and many other tools. |
+| [OpenQASM 3](openqasm.md) | The standard text format for quantum circuits, and the default. Qiskit, Cirq and most other tools can export it, so this is also how to bring in their circuits. |
 | [QubitBoard](qubitboard-language.md) | QubitBoard's own language. It can describe everything QubitBoard can simulate. |
 
-Cirq and OpenQASM have no equivalent for some of QubitBoard's gates, such as displays.
+OpenQASM has no equivalent for some of QubitBoard's gates, such as displays.
 Those gates are written on `@qb` comment lines in the QubitBoard language, which other tools ignore and QubitBoard reads back, so nothing is lost when you run the code.

@@ -24,7 +24,7 @@ features:
     details: Put chance, amplitude, Bloch sphere and density matrix displays anywhere in the circuit to see the state at that point.
     link: /guide/displays
   - title: Circuits as code
-    details: Read or write the same circuit as Cirq, OpenQASM 3 or QubitBoard's own language in the code panel.
+    details: Read or write the circuit as OpenQASM 3 or QubitBoard's own language in the code panel, or paste in the QASM that Qiskit, Cirq and other tools export.
     link: /code/
   - title: Shareable links
     details: The circuit is stored in the page's address, so a bookmark or a link is all it takes to save or share one.
