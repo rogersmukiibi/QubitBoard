@@ -23,7 +23,7 @@ When you open QubitBoard with an empty circuit, the following overlay is shown:
 
 This is QubitBoard's main menu.
 It provides links to a [tutorial video](https://youtu.be/hiMqqOVrBg0), the source code, and this guide.
-It also includes several example circuits that demonstrate common quantum algorithms, experiments, and circuits.
+It also includes 22 example circuits that demonstrate common quantum algorithms, experiments, and circuits, from Grover search and Shor period finding to the QFT on a few qubits and the Toffoli gate built from smaller gates.
 
 You can dismiss this overlay by clicking "Edit Circuit", pressing the Escape key, or clicking anywhere outside of the overlay.
 
