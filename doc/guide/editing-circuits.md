@@ -84,7 +84,8 @@ The "Theme" button above the editing area cycles through three settings:
 
 - **Auto** (the default) follows your system's light or dark setting, and switches when the system does.
 - **Light** always uses the original colors.
-- **Dark** always uses dark colors, for the circuit, the toolbox, the menus and the code panel.
+- **Dark** puts the circuit and the toolbox on a grey background and darkens the buttons. Gates, wires, displays,
+  the menus and the code panel keep their usual colors, so a circuit looks the same in both settings.
 
 QubitBoard remembers the setting in your browser. The colors don't change how a circuit is simulated, and they are not
 part of circuit links or exported copies.

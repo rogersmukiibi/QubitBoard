@@ -82,12 +82,16 @@ suite.test("lightPaletteKeepsTheOriginalColors", () => {
     assertThat(Config.ALERT_COLOR).isEqualTo('red');
 });
 
-suite.test("darkThemeChangesTheConfigColors", () => withDarkTheme(() => {
+suite.test("darkThemeChangesOnlyTheBackgrounds", () => withDarkTheme(() => {
+    // As in Quirk-E: gates, wires and text keep their colors, on grey backgrounds.
     assertThat(activeThemeName()).isEqualTo('dark');
-    assertThat(Config.BACKGROUND_COLOR).isEqualTo(DARK_PALETTE.background);
-    assertThat(Config.GATE_FILL_COLOR).isEqualTo(DARK_PALETTE.gateFill);
-    assertThat(Config.DEFAULT_TEXT_COLOR).isEqualTo(DARK_PALETTE.text);
-    assertTrue(Config.GATE_FILL_COLOR !== LIGHT_PALETTE.gateFill);
+    assertThat(Config.BACKGROUND_COLOR).isEqualTo('#6d6d6d');
+    assertThat(Config.BACKGROUND_COLOR_TOOLBOX).isEqualTo('#5D5B5B');
+    assertThat(Config.GATE_FILL_COLOR).isEqualTo('white');
+    assertThat(Config.DEFAULT_TEXT_COLOR).isEqualTo('black');
+    let keys = Object.keys(LIGHT_PALETTE) as (keyof Palette)[];
+    assertThat(keys.filter(key => DARK_PALETTE[key] !== LIGHT_PALETTE[key])).isEqualTo(
+        ['background', 'toolboxBackground']);
 }));
 
 suite.test("palettesNameTheSameColors", () => {
@@ -98,21 +102,11 @@ suite.test("palettesNameTheSameColors", () => {
     }
 });
 
-suite.test("darkPaletteIsDark", () => {
-    let surfaces: (keyof Palette)[] = ['background', 'toolboxBackground', 'gateFill', 'displayBack',
-        'superpositionBack', 'operationBack', 'tooltipBack'];
-    assertThat(surfaces.filter(key => relativeLuminance(DARK_PALETTE[key]) >= 0.05)).isEqualTo([]);
-});
-
-suite.test("darkTextIsReadable", () => {
-    let surfaces: (keyof Palette)[] = ['background', 'toolboxBackground', 'gateFill', 'gateHighlightFill',
-        'timeDependentFill', 'displayBack', 'displayFore', 'displayToolboxFill', 'superpositionBack',
-        'operationBack', 'operationFore', 'tooltipBack', 'inputGateFill', 'labelBack'];
-    assertThat(surfaces.filter(key => contrast(DARK_PALETTE.text, DARK_PALETTE[key]) < 4.5)).isEqualTo([]);
-    assertTrue(contrast(DARK_PALETTE.alert, DARK_PALETTE.background) >= 4.5);
-    assertTrue(contrast(DARK_PALETTE.subtleText, DARK_PALETTE.background) >= 4.5);
-    assertTrue(contrast(DARK_PALETTE.stroke, DARK_PALETTE.gateFill) >= 4.5);
-    assertTrue(contrast(DARK_PALETTE.gateTitle, DARK_PALETTE.tooltipBack) >= 4.5);
+suite.test("darkBackgroundsKeepWiresAndLabelsVisible", () => {
+    for (let surface of ['background', 'toolboxBackground'] as (keyof Palette)[]) {
+        assertTrue(contrast(DARK_PALETTE.stroke, DARK_PALETTE[surface]) >= 3);
+        assertTrue(contrast(DARK_PALETTE.text, DARK_PALETTE[surface]) >= 3);
+    }
 });
 
 suite.test("versionChangesOnlyWhenTheThemeDoes", () => {

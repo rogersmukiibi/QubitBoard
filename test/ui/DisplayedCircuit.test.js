@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {Suite, assertThat, assertThrows} from "../TestUtil.js"
+import {Suite, assertThat, assertThrows, assertTrue} from "../TestUtil.js"
 import {DisplayedCircuit} from "../../src/ui/DisplayedCircuit.js"
 
 import {CircuitDefinition} from "../../src/circuit/CircuitDefinition.js"
@@ -246,7 +246,7 @@ suite.testUsingWebGL("drawCircuitCompletes_QuantumTeleportation", () => {
     assertThat(outputState).isApproximatelyEqualTo(inputState);
 });
 
-suite.testUsingWebGL("darkCircuitPaintsNoWhite", () => {
+suite.testUsingWebGL("darkCircuitKeepsGateColors", () => {
     let circuit = CircuitDefinition.fromTextDiagram(
         new Map([
             ['X', Gates.HalfTurns.X],
@@ -274,25 +274,35 @@ suite.testUsingWebGL("darkCircuitPaintsNoWhite", () => {
          X-------p/---`);
     let stats = CircuitStats.fromCircuitAtTime(circuit, 0.3);
     let displayed = DisplayedCircuit.empty(0).withCircuit(circuit);
-    let paintedNearWhitePixels = () => {
+    let gate = displayed.gateRect(0, 0);
+    let painted = () => {
         let canvas = /** @type {HTMLCanvasElement} */ document.createElement("canvas");
         canvas.width = 1200;
         canvas.height = 400;
         displayed.paint(new Painter(canvas, new RestartableRng()), Hand.EMPTY, stats);
-        let data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-        let count = 0;
-        for (let i = 0; i < data.length; i += 4) {
-            if (data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235 && data[i + 3] > 200) {
-                count++;
-            }
-        }
-        return count;
+        return canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    };
+    let pixel = (image, x, y) => {
+        let i = (Math.round(y) * image.width + Math.round(x)) * 4;
+        return Array.from(image.data.slice(i, i + 4));
     };
 
-    assertThat(paintedNearWhitePixels() > 0).isEqualTo(true);
+    let light = painted();
     setActiveTheme('dark');
     try {
-        assertThat(paintedNearWhitePixels()).isEqualTo(0);
+        let dark = painted();
+        // As in Quirk-E: gates and displays keep their colors, on a grey background.
+        assertThat(pixel(dark, gate.x + 3, gate.y + 3)).isEqualTo(pixel(light, gate.x + 3, gate.y + 3));
+        assertThat(pixel(dark, gate.x + 3, gate.y + 3)).isEqualTo([255, 255, 255, 255]);
+        let differing = 0;
+        for (let i = 0; i < light.data.length; i += 4) {
+            let lightIsBackground = light.data[i] === 255 && light.data[i + 1] === 255 && light.data[i + 2] === 255;
+            if (!lightIsBackground && light.data[i] !== dark.data[i]) {
+                differing++;
+            }
+        }
+        // Only pixels blended with the background, such as anti-aliased edges, may differ.
+        assertTrue(differing < light.data.length / 4 / 50);
     } finally {
         setActiveTheme('light');
     }

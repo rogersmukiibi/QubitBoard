@@ -22,44 +22,44 @@
                 --qb-loading: #D90;
                 --qb-error: red;
             }
-            /* Auto follows the system before the script sets data-theme. Keep the two dark blocks the same. */
+            /*
+             * Dark mode as Quirk-E does it: a grey page and dark buttons. Dialogs, menus and the code panel keep their
+             * light colors. Auto follows the system before the script sets data-theme. Keep the two dark blocks the same.
+             */
             @media (prefers-color-scheme: dark) {
                 :root:not([data-theme="light"]) {
-                    color-scheme: dark;
-                    --qb-bg: #1b1b1d;
-                    --qb-fg: #e6e6e9;
-                    --qb-dialog-bg: #242428;
-                    --qb-border: #77777f;
-                    --qb-faint: #77777f;
-                    --qb-side-bg: #2e2e32;
-                    --qb-side-border: #55555c;
-                    --qb-column-bg: #2a2a2e;
-                    --qb-attention-bg: #6b2a3a;
-                    --qb-loading: #e0a030;
-                    --qb-error: #ff6b6b;
-                }
-                :root:not([data-theme="light"]) a:link,
-                :root:not([data-theme="light"]) a:visited {
-                    color: #7ab8ff;
+                    --qb-bg: #6d6d6d;
+                    --qb-faint: #d0d0d0;
+                    --qb-button-bg: #303030;
+                    --qb-button-hover-bg: #242424;
+                    --qb-button-border: #2e2d2d;
+                    --qb-button-fg: white;
                 }
             }
             :root[data-theme="dark"] {
-                color-scheme: dark;
-                --qb-bg: #1b1b1d;
-                --qb-fg: #e6e6e9;
-                --qb-dialog-bg: #242428;
-                --qb-border: #77777f;
-                --qb-faint: #77777f;
-                --qb-side-bg: #2e2e32;
-                --qb-side-border: #55555c;
-                --qb-column-bg: #2a2a2e;
-                --qb-attention-bg: #6b2a3a;
-                --qb-loading: #e0a030;
-                --qb-error: #ff6b6b;
+                --qb-bg: #6d6d6d;
+                --qb-faint: #d0d0d0;
+                --qb-button-bg: #303030;
+                --qb-button-hover-bg: #242424;
+                --qb-button-border: #2e2d2d;
+                --qb-button-fg: white;
             }
-            :root[data-theme="dark"] a:link,
-            :root[data-theme="dark"] a:visited {
-                color: #7ab8ff;
+            :root[data-theme="dark"] #inspectorDiv button,
+            :root[data-theme="dark"] .qb-code-header button {
+                background-color: var(--qb-button-bg);
+                color: var(--qb-button-fg);
+                border: 1px solid var(--qb-button-border);
+                border-radius: 3px;
+                cursor: pointer;
+            }
+            :root[data-theme="dark"] #inspectorDiv button:hover:enabled,
+            :root[data-theme="dark"] .qb-code-header button:hover:enabled {
+                background-color: var(--qb-button-hover-bg);
+            }
+            :root[data-theme="dark"] #inspectorDiv button:disabled,
+            :root[data-theme="dark"] .qb-code-header button:disabled {
+                opacity: 0.5;
+                cursor: default;
             }
             body {
                 background: var(--qb-bg);
