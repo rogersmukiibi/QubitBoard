@@ -196,6 +196,8 @@ suite.test("knownDoNothingGateFamilies", () => {
         'setA',
         'setB',
         'setR',
+        // Spacers and slicers only arrange the circuit.
+        'Slicer1',
         // Displays don't have effects.
         'Amps1',
         'Chance',
